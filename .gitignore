@@ -9,6 +9,7 @@ release2/
 release3/
 release4/
 release5/
+release6/
 
 # 模型包发布资产（301MB，上传到 GitHub Release，不进仓库）
 release-assets/
