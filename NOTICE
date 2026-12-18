@@ -1,0 +1,69 @@
+PromptLens
+Copyright (c) 2026 Yixin Huang
+
+本产品包含第三方组件与衍生模型，许可如下。
+
+================================================================================
+一、内置模型（随 GitHub Release 分发的模型包）
+================================================================================
+
+模型包（`promptlens-model-v1`）是以下上游模型的衍生作品，按 Apache License 2.0
+分发，许可全文见仓库根目录的 `MODEL_LICENSE`。
+
+  PromptLens 内置模型
+  Copyright (c) 2026 Yixin Huang
+  Licensed under the Apache License, Version 2.0
+
+  基于：
+    SmolVLM-500M-Instruct
+    Copyright (c) Hugging Face
+    https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct
+    Licensed under the Apache License, Version 2.0
+
+    其上游又基于：
+      SmolLM2-360M-Instruct — Copyright (c) Hugging Face — Apache-2.0
+      SigLIP (siglip-base-patch16-512) — Copyright (c) Google — Apache-2.0
+
+  改动说明（Apache-2.0 第 4 条要求声明修改）：
+    - 以 LoRA（r=16, alpha=32）在 12,447 组「图片 → 提示词」数据上微调，
+      训练脚本见 `training/train.py`；
+    - 将微调权重注入官方 ONNX 图（`training/inject_lora.py`）；
+    - 4-bit block 量化（`training/quantize.py`）。
+
+  训练数据：
+    DiffusionDB — Copyright (c) Jay Wang, Evan Montoya, David Munechika,
+    Alex Yang, Ben Hoover, Polo Chau
+    https://huggingface.co/datasets/poloclub/diffusiondb
+    以 CC0 1.0 释出（公有领域贡献）
+
+================================================================================
+二、随应用分发的第三方软件
+================================================================================
+
+  Electron                      MIT          https://www.electronjs.org
+  React / React DOM             MIT          https://react.dev
+  lucide-react                  ISC          https://lucide.dev
+  @huggingface/transformers     Apache-2.0   https://github.com/huggingface/transformers.js
+  onnxruntime-node              MIT          https://github.com/microsoft/onnxruntime
+  sharp                         Apache-2.0   https://github.com/lovell/sharp
+
+以上组件的许可全文随安装包一并分发（位于应用目录的 `node_modules` 内）。
+
+================================================================================
+三、仅构建期使用的工具（不随应用分发）
+================================================================================
+
+  Vite                          MIT
+  TypeScript                    Apache-2.0
+  electron-builder              MIT
+  PyTorch                       BSD-3-Clause
+  Transformers                  Apache-2.0
+  PEFT                          Apache-2.0
+  ONNX / onnxruntime (Python)   MIT / MIT
+
+================================================================================
+四、商标
+================================================================================
+
+Midjourney、Stable Diffusion、Flux、OpenAI、GPT Image / DALL·E 等名称属于其各自
+所有者。PromptLens 与上述公司无关联，仅在界面中用于说明提示词的目标格式。
